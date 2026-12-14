@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Agent run trace: plan, search, run code, judge, retry, done"><title>Agent run trace: plan, search, run code, judge, retry, done</title><style>:root{--bg:#f5f6f1;--panel:#ffffff;--panel-2:#eceee6;--border:#d9ddd0;--grid:#c4c9b8;--text-1:#10140c;--text-2:#363d2c;--text-3:#5a6350;--text-4:#9aa08c;--lime:#3f6200;--cyan:#00677a;--coral:#b93a12;--lime-soft:#3f620020;--cyan-soft:#00677a20;--coral-soft:#b93a1220;--on-accent:#ffffff;--font-mono:"JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;--font-display:Inter,"Segoe UI",-apple-system,system-ui,sans-serif}
+.frame{fill:var(--panel);rx:16}
+.edge{fill:none;stroke:var(--border);stroke-width:1;rx:16}
+.bar{fill:var(--panel-2)}
+.dt{fill:var(--grid)}
+.title{font:600 10px var(--font-mono);letter-spacing:.14em;fill:var(--text-3)}
+.row{fill:var(--panel-2);rx:10}
+.tm{font:400 12px var(--font-mono);fill:var(--text-3)}
+.kind{font:700 10px var(--font-mono);letter-spacing:.14em}
+.msg{font:500 13px var(--font-mono);fill:var(--text-1)}
+.met{font:400 11px var(--font-mono);fill:var(--text-3)}
+.prog{fill:var(--lime-soft);rx:3}
+.pf{fill:var(--lime);rx:3;transform-box:fill-box;transform-origin:left;animation:grow 4.6s linear .4s backwards}
+.cap{font:400 11px var(--font-mono);fill:var(--text-3)}
+.cur{fill:var(--lime);animation:blink 1.1s steps(1) infinite}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.r{animation:rise .5s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><clipPath id="c"><rect width="1200" height="380" rx="16"></rect></clipPath></defs>
+<rect rx="16" class="frame" width="1200" height="380"></rect>
+<g clip-path="url(#c)"><rect class="bar" width="1200" height="44"></rect></g>
+<circle class="dt" cx="28" cy="22" r="5.5"></circle><circle class="dt" cx="48" cy="22" r="5.5"></circle><circle class="dt" cx="68" cy="22" r="5.5"></circle>
+<text class="title" x="96" y="26">AGENT / TRACE</text><text class="title" x="1160" y="26" text-anchor="end">ILLUSTRATIVE RUN</text>
+<rect rx="16" class="edge" x=".5" y=".5" width="1199" height="379"></rect>
+<g id="rows"><g class="r" style="animation-delay:0.40s"><rect class="row" x="28" y="60" width="1144" height="40"></rect><text class="tm" x="48" y="85">step 1</text><rect x="116" y="69" width="55.6" height="22" rx="11" fill="var(--cyan-soft)" stroke="var(--cyan)"></rect><text class="kind" x="127" y="84" fill="var(--cyan)">PLAN</text><text class="msg" x="228" y="85">break the task into steps</text><text class="met" x="1148" y="85" text-anchor="end">reasoning</text></g><g class="r" style="animation-delay:1.10s"><rect class="row" x="28" y="107" width="1144" height="40"></rect><text class="tm" x="48" y="132">step 2</text><rect x="116" y="116" width="55.6" height="22" rx="11" fill="var(--lime-soft)" stroke="var(--lime)"></rect><text class="kind" x="127" y="131" fill="var(--lime)">TOOL</text><text class="msg" x="228" y="132">search("context window limits")</text><text class="met" x="1148" y="132" text-anchor="end">retrieval</text></g><g class="r" style="animation-delay:1.80s"><rect class="row" x="28" y="154" width="1144" height="40"></rect><text class="tm" x="48" y="179">step 3</text><rect x="116" y="163" width="55.6" height="22" rx="11" fill="var(--lime-soft)" stroke="var(--lime)"></rect><text class="kind" x="127" y="178" fill="var(--lime)">TOOL</text><text class="msg" x="228" y="179">code.run(eval_suite)</text><text class="met" x="1148" y="179" text-anchor="end">execution</text></g><g class="r" style="animation-delay:2.50s"><rect class="row" x="28" y="201" width="1144" height="40"></rect><text class="tm" x="48" y="226">step 4</text><rect x="116" y="210" width="64" height="22" rx="11" fill="var(--coral-soft)" stroke="var(--coral)"></rect><text class="kind" x="127" y="225" fill="var(--coral)">JUDGE</text><text class="msg" x="228" y="226">failing case found · retry</text><text class="met" x="1148" y="226" text-anchor="end">evaluation</text></g><g class="r" style="animation-delay:3.20s"><rect class="row" x="28" y="248" width="1144" height="40"></rect><text class="tm" x="48" y="273">step 5</text><rect x="116" y="257" width="55.6" height="22" rx="11" fill="var(--lime-soft)" stroke="var(--lime)"></rect><text class="kind" x="127" y="272" fill="var(--lime)">TOOL</text><text class="msg" x="228" y="273">code.run(eval_suite)</text><text class="met" x="1148" y="273" text-anchor="end">execution</text></g><g class="r" style="animation-delay:3.90s"><rect class="row" x="28" y="295" width="1144" height="40"></rect><text class="tm" x="48" y="320">step 6</text><rect x="116" y="304" width="55.6" height="22" rx="11" fill="var(--lime-soft)" stroke="var(--lime)"></rect><text class="kind" x="127" y="319" fill="var(--lime)">DONE</text><text class="msg" x="228" y="320">answer ready · all checks pass</text><text class="met" x="1148" y="320" text-anchor="end">output</text></g><rect class="cur" x="48" y="346" width="8" height="15"></rect></g>
+<rect class="prog" x="28" y="344" width="1144" height="6"></rect><rect class="pf" x="28" y="344" width="1144" height="6"></rect>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="105" height="34" viewBox="0 0 105 34" role="img" aria-label="LinkedIn"><title>LinkedIn</title><style>:root{--bg:#07090d;--panel:#0e1218;--panel-2:#141a23;--border:#1f2733;--grid:#2a3442;--text-1:#f4f6f8;--text-2:#c3cad4;--text-3:#8a94a3;--text-4:#566070;--lime:#b8f35b;--cyan:#46d9ee;--coral:#ff7d5c;--lime-soft:#b8f35b26;--cyan-soft:#46d9ee26;--coral-soft:#ff7d5c26;--on-accent:#07090d;--font-mono:"JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;--font-display:Inter,"Segoe UI",-apple-system,system-ui,sans-serif}
+.btn{rx:17}
+.t{font:700 12px var(--font-display)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.b{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g class="b"><rect class="btn" width="105" height="34" style="fill:var(--cyan)"></rect><text class="t" x="52.5" y="21" text-anchor="middle" style="fill:var(--on-accent)">LinkedIn</text></g></svg>

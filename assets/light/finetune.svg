@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="Fine-tuning pipeline: data, curate, train, evaluate, serve, with an illustrative loss curve and eval comparison"><title>Fine-tuning pipeline: data, curate, train, evaluate, serve, with an illustrative loss curve and eval comparison</title><style>:root{--bg:#f5f6f1;--panel:#ffffff;--panel-2:#eceee6;--border:#d9ddd0;--grid:#c4c9b8;--text-1:#10140c;--text-2:#363d2c;--text-3:#5a6350;--text-4:#9aa08c;--lime:#3f6200;--cyan:#00677a;--coral:#b93a12;--lime-soft:#3f620020;--cyan-soft:#00677a20;--coral-soft:#b93a1220;--on-accent:#ffffff;--font-mono:"JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;--font-display:Inter,"Segoe UI",-apple-system,system-ui,sans-serif}
+.frame{fill:var(--panel);rx:16}
+.edge{fill:none;stroke:var(--border);stroke-width:1;rx:16}
+.card{fill:var(--panel-2);rx:12;stroke:var(--border)}
+.cardH{fill:var(--lime-soft);rx:12;stroke:var(--lime)}
+.n{font:700 11px var(--font-mono);letter-spacing:.14em;fill:var(--text-3)}
+.t{font:700 17px var(--font-display);fill:var(--text-1)}
+.s{font:400 11px var(--font-mono);fill:var(--text-3)}
+.flow{fill:none;stroke:var(--lime);stroke-width:1.6;stroke-dasharray:4 8;animation:flow 1.8s linear infinite}
+.plate{fill:var(--panel-2);rx:12}
+.ax{stroke:var(--grid);stroke-width:1;fill:none}
+.gl{stroke:var(--border);stroke-width:1;fill:none}
+.lt{fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 2.2s cubic-bezier(.22,1,.36,1) .5s backwards}
+.lv{fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 2.2s cubic-bezier(.22,1,.36,1) .8s backwards}
+.dotL{fill:var(--lime);animation:pulse 2.4s cubic-bezier(.4,0,.2,1) infinite}
+.h{font:700 11px var(--font-mono);letter-spacing:.14em;fill:var(--text-3)}
+.lg{font:600 11px var(--font-mono);fill:var(--text-2)}
+.bb{fill:var(--grid);rx:4;transform-box:fill-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.22,1,.36,1) backwards}
+.bt{fill:var(--lime);rx:4;transform-box:fill-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.22,1,.36,1) backwards}
+.bl{font:600 12px var(--font-display);fill:var(--text-2)}
+.bv{font:600 11px var(--font-mono);fill:var(--text-1)}
+.cap{font:400 11px var(--font-mono);fill:var(--text-3)}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.r{animation:rise .7s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect rx="16" class="frame" width="1200" height="430"></rect><rect rx="16" class="edge" x=".5" y=".5" width="1199" height="429"></rect>
+<g id="stages"><g class="r" style="animation-delay:0.10s"><rect class="card" x="40" y="40" width="200" height="100"></rect><text class="n" x="58" y="66">01</text><text class="t" x="58" y="92">Data</text><text class="s" x="58" y="116">prompts, traces</text></g><path class="flow" d="M244 90H268"></path><g class="r" style="animation-delay:0.22s"><rect class="card" x="272" y="40" width="200" height="100"></rect><text class="n" x="290" y="66">02</text><text class="t" x="290" y="92">Curate</text><text class="s" x="290" y="116">dedupe, filter, label</text></g><path class="flow" d="M476 90H500"></path><g class="r" style="animation-delay:0.34s"><rect class="cardH" x="504" y="40" width="200" height="100"></rect><text class="n" x="522" y="66">03</text><text class="t" x="522" y="92">Train</text><text class="s" x="522" y="116">SFT, LoRA, DPO</text></g><path class="flow" d="M708 90H732"></path><g class="r" style="animation-delay:0.46s"><rect class="card" x="736" y="40" width="200" height="100"></rect><text class="n" x="754" y="66">04</text><text class="t" x="754" y="92">Evaluate</text><text class="s" x="754" y="116">evals, regressions</text></g><path class="flow" d="M940 90H964"></path><g class="r" style="animation-delay:0.58s"><rect class="card" x="968" y="40" width="200" height="100"></rect><text class="n" x="986" y="66">05</text><text class="t" x="986" y="92">Serve</text><text class="s" x="986" y="116">route, monitor</text></g></g>
+<rect class="plate" x="40" y="168" width="560" height="224"></rect>
+<text class="h" x="64" y="198">TRAINING LOSS</text>
+<path class="gl" d="M70 230H570M70 270H570M70 310H570"></path><path class="ax" d="M70 212V350H570"></path>
+<path id="lt" class="lt" pathLength="1" d="M70.0 231.4L78.3 237.1L86.7 243.2L95.0 250.2L103.3 258.0L111.7 266.1L120.0 273.6L128.3 279.9L136.7 284.6L145.0 287.8L153.3 290.2L161.7 292.4L170.0 295.1L178.3 298.7L186.7 303.1L195.0 307.7L203.3 312.0L211.7 315.3L220.0 317.5L228.3 318.7L236.7 319.4L245.0 320.0L253.3 321.2L261.7 323.1L270.0 325.6L278.3 328.4L286.7 330.9L295.0 332.7L303.3 333.7L311.7 334.0L320.0 333.8L328.3 333.8L336.7 334.3L345.0 335.3L353.3 336.9L361.7 338.6L370.0 340.2L378.3 341.2L386.7 341.6L395.0 341.4L403.3 341.0L411.7 340.8L420.0 340.9L428.3 341.5L436.7 342.5L445.0 343.7L453.3 344.7L461.7 345.3L470.0 345.4L478.3 345.1L486.7 344.6L495.0 344.3L503.3 344.3L511.7 344.7L520.0 345.4L528.3 346.2L536.7 346.9L545.0 347.2L553.3 347.2L561.7 346.8L570.0 346.4"></path><path id="lv" class="lv" pathLength="1" d="M70.0 222.1L78.3 226.9L86.7 232.1L95.0 238.0L103.3 244.4L111.7 251.0L120.0 257.2L128.3 262.6L136.7 266.8L145.0 270.0L153.3 272.6L161.7 275.0L170.0 277.8L178.3 281.2L186.7 285.1L195.0 289.2L203.3 293.0L211.7 296.2L220.0 298.5L228.3 300.1L236.7 301.2L245.0 302.4L253.3 303.9L261.7 305.9L270.0 308.3L278.3 310.9L286.7 313.2L295.0 315.1L303.3 316.4L311.7 317.1L320.0 317.5L328.3 318.0L336.7 318.8L345.0 320.0L353.3 321.5L361.7 323.2L370.0 324.7L378.3 325.8L386.7 326.4L395.0 326.7L403.3 326.8L411.7 326.9L420.0 327.3L428.3 328.0L436.7 329.1L445.0 330.1L453.3 331.1L461.7 331.8L470.0 332.1L478.3 332.1L486.7 332.0L495.0 332.0L503.3 332.2L511.7 332.7L520.0 333.3L528.3 334.1L536.7 334.7L545.0 335.1L553.3 335.2L561.7 335.2L570.0 335.0"></path>
+<circle id="dot" class="dotL" r="4.5" cx="570" cy="346.4276153151256"></circle>
+<rect x="400" y="186" width="10" height="3" rx="1.5" style="fill:var(--lime)"></rect><text class="lg" x="416" y="192">train</text>
+<rect x="470" y="186" width="10" height="3" rx="1.5" style="fill:var(--coral)"></rect><text class="lg" x="486" y="192">validation</text>
+<text class="cap" x="70" y="372">steps</text>
+<rect class="plate" x="640" y="168" width="520" height="224"></rect>
+<text class="h" x="664" y="198">EVAL: BASE VS TUNED</text>
+<g id="bars"><text class="bl" x="664" y="230">Format</text><rect class="bb" x="772" y="218" width="163.2" height="7" style="animation-delay:0.6s"></rect><rect class="bt" x="772" y="231" width="292.4" height="7" style="animation-delay:0.8s"></rect><text class="bl" x="664" y="270">Tool use</text><rect class="bb" x="772" y="258" width="115.6" height="7" style="animation-delay:0.7s"></rect><rect class="bt" x="772" y="271" width="265.2" height="7" style="animation-delay:0.9s"></rect><text class="bl" x="664" y="310">Reasoning</text><rect class="bb" x="772" y="298" width="187" height="7" style="animation-delay:0.8s"></rect><rect class="bt" x="772" y="311" width="244.79999999999998" height="7" style="animation-delay:1s"></rect><text class="bl" x="664" y="350">Safety</text><rect class="bb" x="772" y="338" width="238" height="7" style="animation-delay:0.9s"></rect><rect class="bt" x="772" y="351" width="285.59999999999997" height="7" style="animation-delay:1.1s"></rect><rect x="1000" y="186" width="10" height="3" rx="1.5" style="fill:var(--grid)"></rect><text class="lg" x="1016" y="192">base</text><rect x="1066" y="186" width="10" height="3" rx="1.5" style="fill:var(--lime)"></rect><text class="lg" x="1082" y="192">tuned</text></g>
+<text class="cap" x="640" y="416">Illustrative shapes, not measured results.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" role="img" aria-label="Build the loop. Measure it. Ship it."><title>Build the loop. Measure it. Ship it.</title><style>:root{--bg:#07090d;--panel:#0e1218;--panel-2:#141a23;--border:#1f2733;--grid:#2a3442;--text-1:#f4f6f8;--text-2:#c3cad4;--text-3:#8a94a3;--text-4:#566070;--lime:#b8f35b;--cyan:#46d9ee;--coral:#ff7d5c;--lime-soft:#b8f35b26;--cyan-soft:#46d9ee26;--coral-soft:#ff7d5c26;--on-accent:#07090d;--font-mono:"JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;--font-display:Inter,"Segoe UI",-apple-system,system-ui,sans-serif}
+.frame{fill:var(--panel);rx:16}
+.edge{fill:none;stroke:var(--border);stroke-width:1;rx:16}
+.tag{font:800 28px var(--font-display);letter-spacing:-.01em;fill:var(--text-1)}
+.sub{font:600 10px var(--font-mono);letter-spacing:.14em;fill:var(--text-3)}
+.rule{fill:url(#ac)}.run{fill:url(#rn)}
+.a1{fill:var(--lime)}.a2{fill:var(--cyan)}
+.ring{fill:none;stroke:var(--grid);stroke-width:1.2;stroke-dasharray:2 7}
+.nd{fill:var(--lime)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(1500px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.r{animation:rise .8s cubic-bezier(.22,1,.36,1) backwards}
+.rule{transform-box:fill-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.22,1,.36,1) .3s backwards}
+.run{animation:run 5s linear infinite}
+.o{transform-origin:1060px 70px;animation:spin 16s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" style="stop-color:var(--lime)"></stop><stop offset="1" style="stop-color:var(--cyan)"></stop></linearGradient>
+<linearGradient id="rn" x1="0" x2="1"><stop offset="0" style="stop-color:var(--text-1);stop-opacity:0"></stop><stop offset="1" style="stop-color:var(--text-1);stop-opacity:.9"></stop></linearGradient>
+<filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"></feGaussianBlur></filter>
+<clipPath id="cl"><rect width="1200" height="140" rx="16"></rect></clipPath>
+</defs>
+<rect rx="16" class="frame" width="1200" height="140"></rect>
+<g clip-path="url(#cl)"><g filter="url(#bl)" opacity=".35"><circle class="a1" cx="1040" cy="90" r="80"></circle><circle class="a2" cx="1130" cy="40" r="60"></circle></g>
+<rect class="rule" x="0" y="134" width="1200" height="6"></rect><rect class="run" x="-240" y="134" width="240" height="6"></rect></g>
+<rect rx="16" class="edge" x=".5" y=".5" width="1199" height="139"></rect>
+<text class="tag r" style="animation-delay:.2s" x="48" y="74">Build the loop. Measure it. Ship it.</text>
+<text class="sub r" style="animation-delay:.4s" x="48" y="104">LLMS · AGENTS · FINE-TUNING · HARNESSES</text>
+<circle class="ring" cx="1060" cy="70" r="30"></circle><g class="o"><circle class="nd" cx="1090" cy="70" r="4"></circle></g><circle class="nd" cx="1060" cy="70" r="6"></circle>
+</svg>

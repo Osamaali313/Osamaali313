@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+.frame{fill:var(--panel);rx:16}
+.edge{fill:none;stroke:var(--border);stroke-width:1;rx:16}
+.title{font:700 24px var(--font-display);letter-spacing:-.01em;fill:var(--text-1)}
+.tag{font:600 10px var(--font-mono);letter-spacing:.14em;fill:var(--text-3)}
+.num{font:700 11px var(--font-mono);letter-spacing:.1em}
+.glyphbox{rx:10}
+.ring{fill:none;stroke-width:1.6}
+.run{opacity:.9}
+@keyframes rise{from{opacity:0;transform:translateX(-14px)}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(1500px)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.sl{animation:rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.ul{transform-box:fill-box;transform-origin:left;animation:draw 1s cubic-bezier(.22,1,.36,1) .4s backwards}
+.run{animation:run 6s linear infinite}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.lv{animation:blink 1.6s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<div id="out"></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), n=q.get('n')||'01', t=q.get('t')||'Section', c=q.get('c')||'lime', g=q.get('g')||'ring', l=q.get('l')||'', live=q.get('live')==='1', run=q.get('run')==='1';
+  var C='var(--'+c+')', S='var(--'+c+'-soft)', G='';
+  if(g==='ring') G='<g class="sp"><circle class="ring" cx="44" cy="36" r="11" style="stroke:'+C+';stroke-dasharray:3 5"/></g><circle cx="44" cy="36" r="4" style="fill:'+C+'"/>';
+  if(g==='curve') G='<path d="M32 44C38 22 46 40 56 26" fill="none" style="stroke:'+C+';stroke-width:2;stroke-linecap:round"/>';
+  if(g==='bars') G='<rect x="33" y="24" width="22" height="5" rx="2" style="fill:'+C+'"/><rect x="33" y="33" width="22" height="5" rx="2" style="fill:'+C+';opacity:.7"/><rect x="33" y="42" width="22" height="5" rx="2" style="fill:'+C+';opacity:.4"/>';
+  if(g==='grid') G='<rect x="32" y="24" width="10" height="10" rx="3" style="fill:'+C+'"/><rect x="46" y="24" width="10" height="10" rx="3" style="fill:'+C+';opacity:.6"/><rect x="32" y="38" width="10" height="10" rx="3" style="fill:'+C+';opacity:.6"/><rect x="46" y="38" width="10" height="10" rx="3" style="fill:'+C+';opacity:.3"/>';
+  if(g==='pulse') G='<path d="M30 38H38L42 28L47 46L51 36H58" fill="none" style="stroke:'+C+';stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>';
+  if(g==='pen') G='<rect x="31" y="27" width="26" height="3.5" rx="1.7" style="fill:'+C+'"/><rect x="31" y="35" width="20" height="3.5" rx="1.7" style="fill:'+C+';opacity:.65"/><rect x="31" y="43" width="23" height="3.5" rx="1.7" style="fill:'+C+';opacity:.4"/>';
+  if(g==='link') G='<circle cx="39" cy="36" r="7" fill="none" style="stroke:'+C+';stroke-width:2"/><circle cx="50" cy="36" r="7" fill="none" style="stroke:'+C+';stroke-width:2"/>';
+  var lab='<text class="tag" x="'+(live?1012:1012)+'" y="40">'+l+'</text>';
+  var dot=live?'<circle class="lv" cx="1000" cy="36" r="3.5" style="fill:'+C+'"/>':'';
+  var runner=run?'<rect class="run" x="-220" y="69" width="220" height="3" fill="url(#rn)"/>':'';
+  document.getElementById('out').innerHTML='<svg viewBox="0 0 1200 72" role="img" aria-label="Section '+n+': '+t+'"><defs><clipPath id="c"><rect width="1200" height="72" rx="16"/></clipPath><linearGradient id="u" x1="0" x2="1"><stop offset="0" style="stop-color:'+C+'"/><stop offset="1" style="stop-color:'+C+';stop-opacity:0"/></linearGradient><linearGradient id="rn" x1="0" x2="1"><stop offset="0" style="stop-color:var(--text-1);stop-opacity:0"/><stop offset="1" style="stop-color:var(--text-1);stop-opacity:.9"/></linearGradient></defs><rect class="frame" width="1200" height="72"/><g clip-path="url(#c)"><rect class="ul" x="0" y="69" width="1200" height="3" fill="url(#u)"/>'+runner+'</g><rect class="edge" x=".5" y=".5" width="1199" height="71"/><g class="sl"><rect class="glyphbox" x="24" y="16" width="40" height="40" style="fill:'+S+'"/>'+G+'</g><text class="num sl" style="animation-delay:.1s;fill:'+C+'" x="84" y="30">'+n+'</text><text class="title sl" style="animation-delay:.15s" x="84" y="56">'+t+'</text>'+dot+lab+'</svg>';
+})();
+</script>
+</body></html>

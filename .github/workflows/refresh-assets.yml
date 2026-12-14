@@ -1,0 +1,41 @@
+name: Refresh profile assets
+
+# Regenerates the data-driven visuals (stats strip, languages, contribution
+# heatmap) for both themes from live GitHub data. The static diagrams are
+# built with .github/visuals/build.mjs and are not touched here.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # daily at 05:17 UTC
+  workflow_dispatch:        # allow manual runs
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate stats, languages and heatmap
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/generate_assets.py --out assets
+
+      - name: Commit if changed
+        run: |
+          paths="assets/dark/stats.svg assets/dark/langs.svg assets/dark/heatmap.svg assets/light/stats.svg assets/light/langs.svg assets/light/heatmap.svg"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -z "$(git status --porcelain $paths)"; then
+            echo "No changes to profile assets."
+            exit 0
+          fi
+          git add $paths
+          git commit -m "chore: refresh profile assets [skip ci]"
+          git push

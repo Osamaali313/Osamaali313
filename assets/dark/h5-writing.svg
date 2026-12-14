@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" role="img" aria-label="Section 05: Writing"><title>Section 05: Writing</title><style>:root{--bg:#07090d;--panel:#0e1218;--panel-2:#141a23;--border:#1f2733;--grid:#2a3442;--text-1:#f4f6f8;--text-2:#c3cad4;--text-3:#8a94a3;--text-4:#566070;--lime:#b8f35b;--cyan:#46d9ee;--coral:#ff7d5c;--lime-soft:#b8f35b26;--cyan-soft:#46d9ee26;--coral-soft:#ff7d5c26;--on-accent:#07090d;--font-mono:"JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;--font-display:Inter,"Segoe UI",-apple-system,system-ui,sans-serif}
+.frame{fill:var(--panel);rx:16}
+.edge{fill:none;stroke:var(--border);stroke-width:1;rx:16}
+.title{font:700 24px var(--font-display);letter-spacing:-.01em;fill:var(--text-1)}
+.tag{font:600 10px var(--font-mono);letter-spacing:.14em;fill:var(--text-3)}
+.num{font:700 11px var(--font-mono);letter-spacing:.1em}
+.glyphbox{rx:10}
+.ring{fill:none;stroke-width:1.6}
+.run{opacity:.9}
+@keyframes rise{from{opacity:0;transform:translateX(-14px)}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(1500px)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.sl{animation:rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.ul{transform-box:fill-box;transform-origin:left;animation:draw 1s cubic-bezier(.22,1,.36,1) .4s backwards}
+.run{animation:run 6s linear infinite}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.lv{animation:blink 1.6s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><clipPath id="c"><rect width="1200" height="72" rx="16"></rect></clipPath><linearGradient id="u" x1="0" x2="1"><stop offset="0" style="stop-color:var(--cyan)"></stop><stop offset="1" style="stop-color:var(--cyan);stop-opacity:0"></stop></linearGradient><linearGradient id="rn" x1="0" x2="1"><stop offset="0" style="stop-color:var(--text-1);stop-opacity:0"></stop><stop offset="1" style="stop-color:var(--text-1);stop-opacity:.9"></stop></linearGradient></defs><rect rx="16" class="frame" width="1200" height="72"></rect><g clip-path="url(#c)"><rect class="ul" x="0" y="69" width="1200" height="3" fill="url(#u)"></rect><rect class="run" x="-220" y="69" width="220" height="3" fill="url(#rn)"></rect></g><rect rx="16" class="edge" x=".5" y=".5" width="1199" height="71"></rect><g class="sl"><rect class="glyphbox" x="24" y="16" width="40" height="40" style="fill:var(--cyan-soft)"></rect><rect x="31" y="27" width="26" height="3.5" rx="1.7" style="fill:var(--cyan)"></rect><rect x="31" y="35" width="20" height="3.5" rx="1.7" style="fill:var(--cyan);opacity:.65"></rect><rect x="31" y="43" width="23" height="3.5" rx="1.7" style="fill:var(--cyan);opacity:.4"></rect></g><text class="num sl" style="animation-delay:.1s;fill:var(--cyan)" x="84" y="30">05</text><text class="title sl" style="animation-delay:.15s" x="84" y="56">Writing</text><text class="tag" x="1012" y="40">NOTES · POSTS</text></svg>

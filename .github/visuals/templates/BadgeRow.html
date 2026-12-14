@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+.pill{rx:17;fill:var(--panel);stroke:var(--border)}
+.k{font:700 10px var(--font-mono);letter-spacing:.14em}
+.v{font:600 12px var(--font-display);fill:var(--text-1)}
+.dl{fill:var(--lime)}.dc{fill:var(--cyan)}.do{fill:var(--coral)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes ping{0%,100%{opacity:1}50%{opacity:.3}}
+.b{transform-box:fill-box;transform-origin:left center;animation:pop .5s cubic-bezier(.22,1,.36,1) backwards}
+.dl,.dc,.do{animation:ping 2.4s cubic-bezier(.4,0,.2,1) infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div id="out"></div>
+<script>
+(function(){
+  var items=[['ROLE','CTO @ Attimo','dl',168,true],['','LLMs','dc',120],['','Agentic AI','dl',150],['','Fine-tuning','do',150],['','Agent harnesses','dc',190]];
+  var x=0,h='',i;
+  items.forEach(function(it,i){var w=it[3];
+    h+='<g class="b" style="animation-delay:'+(i*.1).toFixed(1)+'s"><rect class="pill" x="'+(x+.5)+'" y=".5" width="'+(w-1)+'" height="33"/><circle class="'+it[2]+'" cx="'+(x+18)+'" cy="17" r="4"/>';
+    if(it[4])h+='<text class="k" x="'+(x+32)+'" y="21" style="fill:var(--lime)">ROLE</text><text class="v" x="'+(x+74)+'" y="21">'+it[1]+'</text>';
+    else h+='<text class="v" x="'+(x+32)+'" y="21">'+it[1]+'</text>';
+    h+='</g>';x+=w+12;});
+  document.getElementById('out').innerHTML='<svg viewBox="0 0 '+(x-12)+' 34" role="img" aria-label="CTO at Attimo. Focus: LLMs, agentic AI, fine-tuning, agent harnesses">'+h+'</svg>';
+})();
+</script></body></html>

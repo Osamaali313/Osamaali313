@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+.frame{fill:var(--panel);rx:16}
+.edge{fill:none;stroke:var(--border);stroke-width:1;rx:16}
+.rl{font:700 10px var(--font-mono);letter-spacing:.14em}
+.rs{font:400 11px var(--font-mono);fill:var(--text-3)}
+.chip{rx:15}
+.ct{font:600 12px var(--font-mono);fill:var(--text-1)}
+.sep{stroke:var(--border);stroke-width:1}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.p{transform-box:fill-box;transform-origin:left center;animation:pop .45s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div id="out"></div>
+<script>
+(function(){
+  var rows=[
+   ['MODELS AND ML','lime','Training and evaluation',['PyTorch','TensorFlow','scikit-learn','OpenCV','LLMs','Fine-tuning']],
+   ['AGENTS AND KNOWLEDGE','cyan','Reasoning, memory, coordination',['RAG','GraphRAG','Knowledge graphs','Neo4j','Multi-agent systems','Tool use']],
+   ['BUILD AND SHIP','coral','Services and infrastructure',['Python','TypeScript','JavaScript','Node.js','FastAPI','React','Next.js','Tailwind','PostgreSQL','Docker','GCP','Git']]
+  ];
+  var h='',cnt=0;
+  rows.forEach(function(r,ri){var y=34+ri*84, C='var(--'+r[1]+')', S='var(--'+r[1]+'-soft)';
+    h+='<text class="rl" x="40" y="'+(y+26)+'" style="fill:'+C+'">'+r[0]+'</text><text class="rs" x="40" y="'+(y+44)+'">'+r[2]+'</text>';
+    var x=260,yy=y+8;
+    r[3].forEach(function(t){var w=t.length*7.6+30;if(x+w>1160){x=260;yy+=36;}
+      h+='<g class="p" style="animation-delay:'+(.1+cnt*.04).toFixed(2)+'s"><rect class="chip" x="'+x+'" y="'+yy+'" width="'+w+'" height="30" fill="'+S+'" stroke="'+C+'"/><text class="ct" x="'+(x+15)+'" y="'+(yy+19)+'">'+t+'</text></g>';
+      x+=w+10;cnt++;});
+    if(ri<2)h+='<path class="sep" d="M40 '+(y+72)+'H1160"/>';
+  });
+  document.getElementById('out').innerHTML='<svg viewBox="0 0 1200 290" role="img" aria-label="Stack: models and ML, agents and knowledge, build and ship"><rect class="frame" width="1200" height="290"/><rect class="edge" x=".5" y=".5" width="1199" height="289"/>'+h+'</svg>';
+})();
+</script></body></html>

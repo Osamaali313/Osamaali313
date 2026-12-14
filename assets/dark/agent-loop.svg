@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Agent loop: observe, plan, act, verify, repeating around a harness"><title>Agent loop: observe, plan, act, verify, repeating around a harness</title><style>:root{--bg:#07090d;--panel:#0e1218;--panel-2:#141a23;--border:#1f2733;--grid:#2a3442;--text-1:#f4f6f8;--text-2:#c3cad4;--text-3:#8a94a3;--text-4:#566070;--lime:#b8f35b;--cyan:#46d9ee;--coral:#ff7d5c;--lime-soft:#b8f35b26;--cyan-soft:#46d9ee26;--coral-soft:#ff7d5c26;--on-accent:#07090d;--font-mono:"JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;--font-display:Inter,"Segoe UI",-apple-system,system-ui,sans-serif}
+.frame{fill:var(--panel);rx:16}
+.edge{fill:none;stroke:var(--border);stroke-width:1;rx:16}
+.track{fill:none;stroke:var(--grid);stroke-width:1.4;stroke-dasharray:2 6}
+.pk{fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;stroke-dasharray:2.4 97.6;filter:url(#gl);animation:orbit 8s linear infinite}
+.st{fill:var(--panel-2);stroke:var(--grid);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:lit 8s linear infinite}
+.sl{font:600 11px var(--font-mono);letter-spacing:.14em;fill:var(--text-2)}
+.hz{font:700 13px var(--font-mono);letter-spacing:.2em;fill:var(--text-1)}
+.hs{font:400 11px var(--font-mono);fill:var(--text-3)}
+.row{fill:var(--panel-2);rx:12}
+.hi{fill:var(--lime-soft);rx:12;opacity:0;animation:rowlit 8s linear infinite}
+.k{font:700 11px var(--font-mono);letter-spacing:.14em}
+.d{font:500 14px var(--font-display);fill:var(--text-1)}
+.m{font:400 11px var(--font-mono);fill:var(--text-3)}
+.ring2{fill:none;stroke:var(--border);stroke-width:1}
+@keyframes orbit{to{stroke-dashoffset:-100}}
+@keyframes lit{0%{fill:var(--lime);stroke:var(--lime);transform:scale(1.4)}10%{fill:var(--lime);stroke:var(--lime);transform:scale(1.4)}22%,100%{fill:var(--panel-2);stroke:var(--grid);transform:scale(1)}}
+@keyframes rowlit{0%{opacity:1}22%,100%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.r{animation:rise .7s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter></defs>
+<rect rx="16" class="frame" width="1200" height="380"></rect><rect rx="16" class="edge" x=".5" y=".5" width="1199" height="379"></rect>
+
+<!-- loop -->
+<circle class="ring2" cx="300" cy="190" r="150"></circle>
+<circle class="track" cx="300" cy="190" r="120"></circle>
+<circle class="pk" cx="300" cy="190" r="120" pathLength="100" transform="rotate(-90 300 190)"></circle>
+<circle class="st" cx="300" cy="70" r="11" style="animation-delay:0s"></circle>
+<circle class="st" cx="420" cy="190" r="11" style="animation-delay:2s"></circle>
+<circle class="st" cx="300" cy="310" r="11" style="animation-delay:4s"></circle>
+<circle class="st" cx="180" cy="190" r="11" style="animation-delay:6s"></circle>
+<text class="sl" x="300" y="42" text-anchor="middle">OBSERVE</text>
+<text class="sl" x="446" y="194">PLAN</text>
+<text class="sl" x="300" y="346" text-anchor="middle">ACT</text>
+<text class="sl" x="154" y="194" text-anchor="end">VERIFY</text>
+<text class="hz" x="300" y="186" text-anchor="middle">HARNESS</text>
+<text class="hs" x="300" y="206" text-anchor="middle">loop · context · tools</text>
+
+<!-- trace -->
+<g class="r" style="animation-delay:.1s"><rect class="row" x="560" y="40" width="592" height="68"></rect><rect class="hi" x="560" y="40" width="592" height="68" style="animation-delay:0s"></rect><text class="k" x="584" y="70" style="fill:var(--cyan)">OBSERVE</text><text class="d" x="584" y="94">Read the task, repo state and memory</text><text class="m" x="1128" y="70" text-anchor="end">context</text></g>
+<g class="r" style="animation-delay:.25s"><rect class="row" x="560" y="120" width="592" height="68"></rect><rect class="hi" x="560" y="120" width="592" height="68" style="animation-delay:2s"></rect><text class="k" x="584" y="150" style="fill:var(--cyan)">PLAN</text><text class="d" x="584" y="174">Split into steps, choose tools and budget</text><text class="m" x="1128" y="150" text-anchor="end">steps</text></g>
+<g class="r" style="animation-delay:.4s"><rect class="row" x="560" y="200" width="592" height="68"></rect><rect class="hi" x="560" y="200" width="592" height="68" style="animation-delay:4s"></rect><text class="k" x="584" y="230" style="fill:var(--lime)">ACT</text><text class="d" x="584" y="254">Call a tool: search, code sandbox, browser</text><text class="m" x="1128" y="230" text-anchor="end">tool call</text></g>
+<g class="r" style="animation-delay:.55s"><rect class="row" x="560" y="280" width="592" height="68"></rect><rect class="hi" x="560" y="280" width="592" height="68" style="animation-delay:6s"></rect><text class="k" x="584" y="310" style="fill:var(--coral)">VERIFY</text><text class="d" x="584" y="334">Run tests or a judge, then retry or stop</text><text class="m" x="1128" y="310" text-anchor="end">pass / retry</text></g>
+</svg>
