@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="34" viewBox="0 0 128 34" role="img" aria-label="Book 30 min"><title>Book 30 min</title><style>:root{--bg:#f5f6f1;--panel:#ffffff;--panel-2:#eceee6;--border:#d9ddd0;--grid:#c4c9b8;--text-1:#10140c;--text-2:#363d2c;--text-3:#5a6350;--text-4:#9aa08c;--lime:#3f6200;--cyan:#00677a;--coral:#b93a12;--lime-soft:#3f620020;--cyan-soft:#00677a20;--coral-soft:#b93a1220;--on-accent:#ffffff;--font-mono:"JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;--font-display:Inter,"Segoe UI",-apple-system,system-ui,sans-serif}
+.btn{rx:17}
+.t{font:700 12px var(--font-display)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.b{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g class="b"><rect class="btn" x=".5" y=".5" width="127" height="33" fill="none" style="stroke:var(--cyan)"></rect><text class="t" x="64" y="21" text-anchor="middle" style="fill:var(--text-1)">Book 30 min</text></g></svg>

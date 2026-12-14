@@ -1,0 +1,20 @@
+{
+  "fonts": {
+    "font-mono": "\"JetBrains Mono\",\"Fira Code\",Consolas,\"SFMono-Regular\",Menlo,monospace",
+    "font-display": "Inter,\"Segoe UI\",-apple-system,system-ui,sans-serif"
+  },
+  "themes": {
+    "dark": {
+      "bg": "#07090d", "panel": "#0e1218", "panel-2": "#141a23", "border": "#1f2733", "grid": "#2a3442",
+      "text-1": "#f4f6f8", "text-2": "#c3cad4", "text-3": "#8a94a3", "text-4": "#566070",
+      "lime": "#b8f35b", "cyan": "#46d9ee", "coral": "#ff7d5c",
+      "lime-soft": "#b8f35b26", "cyan-soft": "#46d9ee26", "coral-soft": "#ff7d5c26", "on-accent": "#07090d"
+    },
+    "light": {
+      "bg": "#f5f6f1", "panel": "#ffffff", "panel-2": "#eceee6", "border": "#d9ddd0", "grid": "#c4c9b8",
+      "text-1": "#10140c", "text-2": "#363d2c", "text-3": "#5a6350", "text-4": "#9aa08c",
+      "lime": "#3f6200", "cyan": "#00677a", "coral": "#b93a12",
+      "lime-soft": "#3f620020", "cyan-soft": "#00677a20", "coral-soft": "#b93a1220", "on-accent": "#ffffff"
+    }
+  }
+}
