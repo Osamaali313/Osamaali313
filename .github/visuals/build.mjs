@@ -20,6 +20,15 @@ if (!browser) throw new Error('No Chromium-based browser found. Set BROWSER.');
 
 const { themes: THEMES, fonts: FONTS } = JSON.parse(readFileSync(join(here, 'themes.json'), 'utf8'));
 
+const LOGOS = JSON.parse(readFileSync(join(here, 'logos.json'), 'utf8'));
+
+function lum(h) {
+  const c = [0, 2, 4].map((i) => parseInt(h.replace('#', '').slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
 const header = (n, t, c, g, l, extra = '') =>
   ({ tpl: 'Header', q: `n=${n}&t=${encodeURIComponent(t)}&c=${c}&g=${g}&l=${encodeURIComponent(l)}${extra}` });
 const JOBS = {
@@ -39,16 +48,17 @@ const JOBS = {
   capabilities: { tpl: 'Capabilities' },
   stack: { tpl: 'Stack' },
   footer: { tpl: 'Footer' },
-  'btn-linkedin': { tpl: 'Button', q: 'l=LinkedIn&c=cyan&solid=1' },
-  'btn-x': { tpl: 'Button', q: 'l=X%20%2F%20Twitter&c=lime' },
-  'btn-mail': { tpl: 'Button', q: 'l=Email&c=coral' },
-  'btn-blog': { tpl: 'Button', q: 'l=Blog&c=lime' },
-  'btn-book': { tpl: 'Button', q: 'l=Book%2030%20min&c=cyan' },
+  'btn-linkedin': { tpl: 'Button', q: 'l=LinkedIn&c=cyan&solid=1', icon: 'linkedin', onAccent: true },
+  'btn-x': { tpl: 'Button', q: 'l=X%20%2F%20Twitter&c=lime', icon: 'x' },
+  'btn-mail': { tpl: 'Button', q: 'l=Email&c=coral', icon: 'gmail' },
+  'btn-blog': { tpl: 'Button', q: 'l=Blog&c=lime&g=globe', plain: true },
+  'btn-book': { tpl: 'Button', q: 'l=Book%2030%20min&c=cyan', icon: 'calendly' },
 };
 
 const profile = mkdtempSync(join(tmpdir(), 'vis-'));
 function dump(job) {
-  const url = pathToFileURL(join(here, 'templates', `${job.tpl}.html`)).href + (job.q ? `?${job.q}` : '');
+  const q = job.q ? job.q + (job.icon ? `&d=${encodeURIComponent(LOGOS[job.icon].path)}` : '') : '';
+  const url = pathToFileURL(join(here, 'templates', `${job.tpl}.html`)).href + (q ? `?${q}` : '');
   return execFileSync(browser, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${profile}`,
     '--virtual-time-budget=1500', '--dump-dom', url], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
 }
@@ -69,8 +79,12 @@ function extract(html) {
   return { style, svg: inner };
 }
 
-function theme(name) {
+function theme(name, job = {}) {
   const v = { ...THEMES[name], ...FONTS };
+  if (job.icon) {
+    const hex = `#${LOGOS[job.icon].hex}`;
+    v.ic = job.onAccent ? v['on-accent'] : contrast(hex, v.bg) >= 3 ? hex : v['text-1'];
+  } else if (job.plain) v.ic = v['lime'];
   return ':root{' + Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(';') + '}';
 }
 
@@ -79,8 +93,9 @@ for (const t of Object.keys(THEMES)) mkdirSync(join(root, 'assets', t), { recurs
 for (const [name, job] of Object.entries(JOBS)) {
   if (only.length && !only.includes(name)) continue;
   const { style, svg } = extract(dump(job));
+  job.name = name;
   for (const t of Object.keys(THEMES)) {
-    const out = svg.replace(/^(<svg\b[^>]*>)(<title>[\s\S]*?<\/title>)/, `$1$2<style>${theme(t)}\n${style}</style>`);
+    const out = svg.replace(/^(<svg\b[^>]*>)(<title>[\s\S]*?<\/title>)/, `$1$2<style>${theme(t, job)}\n${style}</style>`);
     writeFileSync(join(root, 'assets', t, `${name}.svg`), out);
   }
   console.log('built', name);
