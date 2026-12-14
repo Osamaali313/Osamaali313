@@ -100,7 +100,7 @@ Every step becomes a trace. A trace is how you find the failing case, replay it 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stack.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/light/stack.svg">
-  <img src="./assets/dark/stack.svg" alt="Stack: PyTorch, TensorFlow, scikit-learn, OpenCV, LLMs, RAG, GraphRAG, Knowledge graphs, Neo4j, multi-agent systems, Python, TypeScript, JavaScript, Node.js, FastAPI, React, Next.js, Tailwind, PostgreSQL, Docker, GCP, Git." width="100%">
+  <img src="./assets/dark/stack.svg" alt="Stack: PyTorch, TensorFlow, scikit-learn, OpenCV, LLMs, RAG, GraphRAG, Knowledge graphs, Neo4j, multi-agent systems, Python, TypeScript, Rust, Go, JavaScript, Node.js, FastAPI, React, Next.js, Tailwind, PostgreSQL, Docker, GCP, Git." width="100%">
 </picture>
 
 <h2>
